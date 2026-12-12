@@ -1,5 +1,15 @@
 # yelin-send-mcp
 
+**yelin-send-mcp is a stdio MCP server that lets an AI assistant reach out on its own: it sends text, images (animations stay animated), audio and files to your own chat page through a webhook, and optionally to Telegram, Discord and ntfy.** Several outlets can be active at once, each one reports success or failure separately, and no token is ever shown in tool output. It talks over stdin/stdout, opens no network service, and depends only on the official `mcp` package (Python 3.10+). Built for Claude Code; other MCP clients that can launch a stdio server should work too. MIT licensed. Install and register it with Claude Code:
+
+```bash
+git clone https://github.com/huasha513-gif/yelin-send-mcp && cd yelin-send-mcp && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && claude mcp add --transport stdio send -- "$PWD/.venv/bin/python" "$PWD/send_mcp.py"
+```
+
+Outlets are set up through a config file or environment variables (see "Configuring outlets" in the English section below). The detailed documentation follows in Chinese and English.
+
+---
+
 [中文](#中文) | [English](#english)
 
 ---
